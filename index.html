@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#05060a">
+<title>App Store</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+--bg:#05060a;--line:rgba(255,255,255,.14);--line2:rgba(255,255,255,.26);
+--tx:#fff;--mut:rgba(255,255,255,.68);--dim:rgba(255,255,255,.44);
+--a1:#7c5cff;--a2:#22d3ee;--a3:#ff5c8a;--a4:#ffb03a;--a5:#34e5a0;
+--grad:linear-gradient(135deg,#7c5cff 0%,#22d3ee 50%,#34e5a0 100%);
+--grad2:linear-gradient(135deg,#ff5c8a 0%,#ffb03a 100%);
+--grad3:linear-gradient(135deg,#a78bfa,#7c5cff 55%,#22d3ee);
+--sans:'Manrope',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+--mono:'JetBrains Mono',ui-monospace,monospace;
+--xl:24px;--lg:18px;--md:14px;--sm:10px;
+--shadow:0 24px 60px -18px rgba(0,0,0,.9);
+}
+html,body{overflow-x:hidden;background:var(--bg);color:var(--tx);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+body{min-height:100vh;line-height:1.5;position:relative}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:
+radial-gradient(60% 40% at 12% 8%,rgba(124,92,255,.18),transparent 65%),
+radial-gradient(55% 45% at 88% 18%,rgba(34,211,238,.14),transparent 65%),
+radial-gradient(50% 40% at 50% 100%,rgba(255,92,138,.12),transparent 70%)}
+button,input,textarea,select{font-family:inherit}
+.hidden{display:none!important}
+.bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.orb{position:absolute;border-radius:50%;filter:blur(2px);opacity:.5}
+.o1{width:300px;height:300px;top:-60px;left:-100px;background:radial-gradient(circle at 32% 28%,#b6a6ff,#5b3fd6 55%,#160c33);animation:fl1 16s ease-in-out infinite alternate}
+.o2{width:260px;height:260px;top:38%;right:-110px;background:radial-gradient(circle at 32% 28%,#8ff0ff,#0e8fa8 55%,#062028);animation:fl2 20s ease-in-out infinite alternate}
+.o3{width:320px;height:320px;bottom:-150px;left:10%;background:radial-gradient(circle at 32% 28%,#ffb0c8,#c7325f 55%,#2a0716);animation:fl1 22s ease-in-out infinite alternate}
+@keyframes fl1{from{transform:translateY(-22px)}to{transform:translateY(22px)}}
+@keyframes fl2{from{transform:translateY(22px)}to{transform:translateY(-22px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes cardIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes floatUp{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes checkPop{0%{transform:scale(.3);opacity:0}70%{transform:scale(1.15)}100%{transform:scale(1);opacity:1}}
+@keyframes pulse{0%,100%{opacity:.7;transform:scale(1)}50%{opacity:1;transform:scale(1.05)}}
+.glass{position:relative;background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.035));backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid var(--line);border-top-color:var(--line2);border-radius:var(--xl);box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.14)}
+.glass::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(135deg,rgba(124,92,255,.12),transparent 45%,rgba(34,211,238,.08));opacity:.9}
+.app-header{position:sticky;top:0;z-index:40;padding:10px 14px;background:rgba(5,6,10,.82);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.header-in{max-width:1000px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.brand{display:flex;align-items:center;gap:9px;min-width:0}
+.brand-ic{width:38px;height:38px;border-radius:11px;background:var(--grad);display:grid;place-items:center;box-shadow:0 6px 16px -6px rgba(124,92,255,.9),inset 0 1px 0 rgba(255,255,255,.6);flex-shrink:0;position:relative;overflow:hidden}
+.brand-ic::before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.45),transparent 55%);opacity:.6}
+.brand-ic svg{width:22px;height:22px;color:#0a0a12;position:relative;z-index:1;filter:drop-shadow(0 1px 2px rgba(0,0,0,.3))}
+.brand-txt{display:flex;flex-direction:column;line-height:1.2;min-width:0}
+.brand-name{font-size:.85rem;font-weight:800;letter-spacing:1.8px;text-transform:uppercase;background:var(--grad3);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.brand-txt small{font-size:.5rem;letter-spacing:1.2px;color:var(--dim);font-weight:600}
+.hdr-actions{display:flex;align-items:center;gap:5px;flex-shrink:0}
+.icon-btn{width:36px;height:36px;display:grid;place-items:center;border-radius:9px;background:rgba(255,255,255,.06);border:1px solid var(--line);color:#fff;cursor:pointer;transition:transform .12s,background .2s}
+.icon-btn:hover{background:rgba(255,255,255,.12)}
+.icon-btn:active{transform:scale(.94)}
+.icon-btn svg{width:16px;height:16px}
+main{position:relative;z-index:1;max-width:1000px;margin:0 auto;padding:16px 14px 80px}
+.store-hero{text-align:center;padding:8px 0 6px;margin-bottom:12px}
+.store-title{font-size:clamp(1.2rem,5vw,1.55rem);font-weight:900;letter-spacing:-.4px;margin-bottom:3px;background:linear-gradient(120deg,#fff,#c9c2ff 60%,#8ff0ff);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.store-sub{font-size:.72rem;color:var(--mut);font-weight:500}
+.search-wrap{position:relative;margin-bottom:14px}
+.search-wrap>svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:17px;height:17px;color:var(--dim);pointer-events:none}
+.search-input{width:100%;height:46px;padding:0 14px 0 40px;border-radius:13px;background:rgba(255,255,255,.06);border:1px solid var(--line);color:#fff;font-size:.84rem;outline:none;transition:border .2s,box-shadow .2s}
+.search-input::placeholder{color:var(--dim)}
+.search-input:focus{border-color:var(--a2);box-shadow:0 0 0 3px rgba(34,211,238,.15)}
+.app-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:640px){.app-grid{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:1024px){.app-grid{grid-template-columns:repeat(4,1fr)}}
+.app-item{padding:12px;border-radius:var(--lg);background:rgba(255,255,255,.04);border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;text-align:center;animation:cardIn .4s ease-out both;cursor:pointer;transition:transform .15s,border-color .2s,background .2s}
+.app-item:hover{transform:translateY(-2px);border-color:var(--line2);background:rgba(255,255,255,.06)}
+.app-item-ic{width:72px;height:72px;border-radius:18px;display:grid;place-items:center;margin-bottom:8px;position:relative;overflow:hidden;box-shadow:0 8px 20px -8px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.3);flex-shrink:0;background:#111}
+.app-item-ic img{width:100%;height:100%;object-fit:cover;position:relative;z-index:1}
+.app-item-name{font-size:.8rem;font-weight:800;line-height:1.2;margin-bottom:2px;word-break:break-word;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;height:2.4em}
+.app-item-dev{font-size:.6rem;color:var(--a2);font-weight:600;margin-bottom:4px}
+.app-item-size{font-size:.58rem;color:var(--mut);font-weight:600;margin-bottom:6px}
+.app-item-meta{display:flex;align-items:center;justify-content:center;gap:6px;font-size:.55rem;color:var(--dim);flex-wrap:wrap;margin-bottom:8px}
+.app-item-meta .star{display:inline-flex;align-items:center;gap:2px;color:var(--a4);font-weight:700}
+.app-item-meta .star svg{width:10px;height:10px}
+.app-item-install{width:100%;height:28px;border:none;border-radius:99px;background:var(--grad);color:#08080f;font-weight:800;font-size:.66rem;letter-spacing:.4px;cursor:pointer;transition:transform .12s,filter .2s;box-shadow:0 4px 12px -4px rgba(124,92,255,.8)}
+.app-item-install:active{transform:scale(.96)}
+.app-item-install.installed{background:linear-gradient(180deg,#34e5a0,#22d3ee);color:#04120c}
+.app-item-install.downloading{background:linear-gradient(180deg,#1a1a28,#0e0e18);color:#fff;border:1px solid var(--line2);cursor:wait}
+.app-item-install.downloading svg{animation:spin .9s linear infinite}
+.app-item-install svg{width:13px;height:13px;display:inline-block;vertical-align:-2px;margin-right:4px}
+.detail-hero{padding:18px;border-radius:var(--xl);margin-bottom:12px;animation:cardIn .4s ease-out both}
+.detail-top{display:flex;gap:14px;align-items:flex-start;margin-bottom:14px}
+.detail-ic{width:84px;height:84px;border-radius:20px;display:grid;place-items:center;flex-shrink:0;position:relative;overflow:hidden;box-shadow:0 16px 40px -14px rgba(0,0,0,.7),inset 0 2px 0 rgba(255,255,255,.3);background:#111;animation:floatUp 5s ease-in-out infinite}
+.detail-ic img{width:100%;height:100%;object-fit:cover}
+.detail-meta{flex:1;min-width:0}
+.detail-name{font-size:clamp(1.1rem,5vw,1.4rem);font-weight:900;line-height:1.15;letter-spacing:-.4px;margin-bottom:3px;background:linear-gradient(120deg,#fff,#c9c2ff 60%,#8ff0ff);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.detail-dev{font-size:.74rem;color:var(--a2);font-weight:700;margin-bottom:4px}
+.detail-size{font-size:.68rem;color:var(--mut);font-weight:600;margin-bottom:8px}
+.detail-badges{display:flex;flex-wrap:wrap;gap:5px}
+.abadge{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:99px;font-size:.6rem;font-weight:700;white-space:nowrap}
+.abadge.installed{background:rgba(52,229,160,.18);border:1px solid rgba(52,229,160,.5);color:#8ff5c8}
+.abadge.installed svg{width:10px;height:10px}
+.abadge.version{background:rgba(124,92,255,.18);border:1px solid rgba(124,92,255,.45);color:#c9c2ff;font-family:var(--mono)}
+.detail-stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0;margin-bottom:14px}
+.detail-stat{text-align:center;padding:0 6px;border-right:1px solid var(--line)}
+.detail-stat:last-child{border-right:none}
+.detail-stat .sv{font-family:var(--mono);font-size:.9rem;font-weight:800;display:flex;align-items:center;justify-content:center;gap:3px}
+.detail-stat .sv svg{width:11px;height:11px;color:var(--a4)}
+.detail-stat .sl{font-size:.54rem;letter-spacing:1px;text-transform:uppercase;color:var(--dim);font-weight:700;margin-top:3px}
+.dl-main{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:52px;border:none;border-radius:99px;background:var(--grad);color:#08080f;font-weight:800;letter-spacing:.6px;font-size:.85rem;cursor:pointer;box-shadow:0 14px 34px -12px rgba(124,92,255,.9),inset 0 1px 0 rgba(255,255,255,.55);transition:transform .12s,filter .2s;width:100%}
+.dl-main:hover{filter:brightness(1.08)}
+.dl-main:active{transform:scale(.98)}
+.dl-main svg{width:18px;height:18px}
+.dl-main.downloading{background:linear-gradient(180deg,#1a1a28,#0e0e18);color:#fff;border:1px solid var(--line2);cursor:wait}
+.dl-main.downloading svg{animation:spin .9s linear infinite}
+.dl-main.installed{background:linear-gradient(180deg,#34e5a0,#22d3ee);color:#04120c}
+.dl-main.installed svg{animation:checkPop .4s ease-out}
+.progress-bar{position:absolute;left:0;bottom:0;height:3px;background:linear-gradient(90deg,#7c5cff,#22d3ee,#34e5a0);width:0%;transition:width .25s ease-out;box-shadow:0 0 12px #7c5cff}
+.detail-sec{padding:16px;border-radius:var(--xl);margin-bottom:12px;animation:cardIn .4s ease-out both}
+.sec-h{display:flex;align-items:center;gap:8px;font-size:.76rem;font-weight:800;letter-spacing:.7px;text-transform:uppercase;margin-bottom:11px}
+.sec-h svg{width:16px;height:16px;color:var(--a1)}
+.detail-sec p{font-size:.82rem;color:var(--mut);line-height:1.6}
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:11px}
+.tag{padding:3px 9px;border-radius:99px;background:rgba(124,92,255,.14);border:1px solid rgba(124,92,255,.35);font-size:.62rem;font-weight:600;color:#c9c2ff}
+.review-list{display:flex;flex-direction:column;gap:8px}
+.review{display:flex;gap:10px;padding:11px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid var(--line);animation:cardIn .3s ease-out both}
+.review-av{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:.8rem;color:#0a0a12;flex-shrink:0;background:var(--grad)}
+.review-body{flex:1;min-width:0}
+.review-head{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:2px;flex-wrap:wrap}
+.review-name{font-size:.76rem;font-weight:800}
+.review-stars{display:flex;gap:1px;color:var(--a4)}
+.review-stars svg{width:10px;height:10px}
+.review-time{font-size:.56rem;color:var(--dim);font-family:var(--mono)}
+.review-text{font-size:.76rem;color:var(--mut);line-height:1.45;word-break:break-word;margin-top:2px}
+.review-empty{text-align:center;padding:18px 10px;color:var(--dim);font-size:.78rem;font-style:italic}
+.back-btn{display:inline-flex;align-items:center;gap:5px;height:32px;padding:0 12px;border-radius:99px;background:rgba(255,255,255,.06);border:1px solid var(--line);color:#fff;font-weight:700;font-size:.7rem;cursor:pointer;margin-bottom:12px;text-decoration:none;transition:background .2s}
+.back-btn:hover{background:rgba(255,255,255,.12)}
+.back-btn svg{width:14px;height:14px}
+.toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%) translateY(20px);z-index:80;padding:10px 18px;border-radius:99px;background:rgba(14,14,22,.95);border:1px solid var(--line2);color:#fff;font-size:.76rem;font-weight:600;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;max-width:90vw;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.toast.err{border-color:rgba(255,92,138,.7)}
+.toast.ok{border-color:rgba(52,229,160,.7)}
+.modal{position:fixed;inset:0;z-index:70;display:grid;place-items:center;padding:16px;background:rgba(5,6,10,.85);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);animation:cardIn .2s ease-out both}
+.modal-box{width:min(94vw,400px);padding:18px;border-radius:var(--xl);background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.035));border:1px solid var(--line);border-top-color:var(--line2);box-shadow:var(--shadow);max-height:88vh;overflow-y:auto}
+.modal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.modal-head h3{font-size:.95rem;font-weight:800}
+.set-row{margin-bottom:14px}
+.set-row>label{display:block;font-size:.6rem;letter-spacing:1.2px;text-transform:uppercase;color:var(--dim);font-weight:700;margin-bottom:6px}
+.seg{display:flex;gap:4px;padding:3px;border-radius:99px;background:rgba(0,0,0,.35);border:1px solid var(--line);flex-wrap:wrap}
+.seg button{flex:1;min-width:60px;height:32px;border:none;border-radius:99px;background:transparent;color:var(--mut);font-weight:700;font-size:.66rem;cursor:pointer;transition:background .2s,color .2s}
+.seg button.on{background:var(--grad);color:#08080f}
+.themes{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.theme-opt{height:46px;border-radius:10px;border:2px solid var(--line);cursor:pointer;position:relative;transition:transform .12s,border-color .2s;overflow:hidden}
+.theme-opt:active{transform:scale(.95)}
+.theme-opt.on{border-color:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.18)}
+.theme-opt span{position:absolute;bottom:3px;left:0;right:0;text-align:center;font-size:.5rem;font-weight:800;color:#fff;text-shadow:0 1px 3px #000}
+.t-purple{background:linear-gradient(135deg,#7c5cff,#22d3ee)}
+.t-sunset{background:linear-gradient(135deg,#ff5c8a,#ffb03a)}
+.t-emerald{background:linear-gradient(135deg,#34e5a0,#22d3ee)}
+.t-ocean{background:linear-gradient(135deg,#0ea5e9,#22d3ee)}
+.t-rose{background:linear-gradient(135deg,#f472b6,#a78bfa)}
+.t-gold{background:linear-gradient(135deg,#fbbf24,#f97316)}
+body[data-theme="sunset"]{--a1:#ff5c8a;--a2:#ffb03a;--a3:#ff5c8a;--a4:#ffb03a;--a5:#ffd166;--grad:linear-gradient(135deg,#ff5c8a,#ffb03a);--grad3:linear-gradient(135deg,#ff8fab,#ff5c8a 55%,#ffb03a)}
+body[data-theme="sunset"] .dl-main,body[data-theme="sunset"] .app-item-install{color:#1a0608}
+body[data-theme="emerald"]{--a1:#34e5a0;--a2:#22d3ee;--a3:#34e5a0;--a4:#22d3ee;--a5:#34e5a0;--grad:linear-gradient(135deg,#34e5a0,#22d3ee);--grad3:linear-gradient(135deg,#7cf5c8,#34e5a0 55%,#22d3ee)}
+body[data-theme="emerald"] .dl-main,body[data-theme="emerald"] .app-item-install{color:#04120c}
+body[data-theme="ocean"]{--a1:#0ea5e9;--a2:#22d3ee;--a3:#38bdf8;--a4:#22d3ee;--a5:#67e8f9;--grad:linear-gradient(135deg,#0ea5e9,#22d3ee);--grad3:linear-gradient(135deg,#7dd3fc,#0ea5e9 55%,#22d3ee)}
+body[data-theme="ocean"] .dl-main,body[data-theme="ocean"] .app-item-install{color:#031018}
+body[data-theme="rose"]{--a1:#f472b6;--a2:#a78bfa;--a3:#f472b6;--a4:#c084fc;--a5:#f9a8d4;--grad:linear-gradient(135deg,#f472b6,#a78bfa);--grad3:linear-gradient(135deg,#fbcfe8,#f472b6 55%,#a78bfa)}
+body[data-theme="rose"] .dl-main,body[data-theme="rose"] .app-item-install{color:#1a0612}
+body[data-theme="gold"]{--a1:#fbbf24;--a2:#f97316;--a3:#fbbf24;--a4:#f97316;--a5:#fcd34d;--grad:linear-gradient(135deg,#fbbf24,#f97316);--grad3:linear-gradient(135deg,#fde68a,#fbbf24 55%,#f97316)}
+body[data-theme="gold"] .dl-main,body[data-theme="gold"] .app-item-install{color:#1a0e02}
+@media(min-width:1024px){.detail-ic{width:100px;height:100px;border-radius:24px}.detail-name{font-size:1.6rem}}
+@media(max-width:767px){.glass,.toast,.modal-box{backdrop-filter:none;-webkit-backdrop-filter:none}.glass{background:rgba(18,18,26,.9)}.app-header{background:rgba(5,6,10,.94);backdrop-filter:none;-webkit-backdrop-filter:none}.toast{background:rgba(14,14,22,.97)}.modal{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(5,6,10,.9)}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.orb,.detail-ic{animation:none}}
+.tiktok-dock{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:45;display:flex;align-items:center;gap:8px;padding:8px 18px;border-radius:99px;background:rgba(14,14,22,.95);border:1px solid var(--line2);box-shadow:0 10px 30px -10px rgba(0,0,0,.8);text-decoration:none;color:#fff;font-size:.76rem;font-weight:800;transition:transform .15s,background .2s;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.tiktok-dock:hover{background:rgba(255,255,255,.15);transform:translateX(-50%) translateY(-2px)}
+.tiktok-dock svg{width:20px;height:20px;color:#25f4ee}
+@media(max-width:767px){.tiktok-dock{background:rgba(14,14,22,.98);backdrop-filter:none;-webkit-backdrop-filter:none}}
+</style>
+<script type="application/manifest+json" id="app-manifest">
+{
+  "name": "App Store",
+  "short_name": "App Store",
+  "description": "Download the best Android apps.",
+  "start_url": ".",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#05060a",
+  "theme_color": "#05060a",
+  "icons": [
+    {
+      "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjN2M1Y2ZmIi8+PHN0b3Agb2Zmc2V0PSI1MCUiIHN0b3AtY29sb3I9IiMyMmQzZWUiLz48c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiMzNGU1YTAiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjExMiIgZmlsbD0idXJsKCNnKSIvPjxwYXRoIGQ9Ik0yNTYgMTMwIEwzOTAgMjU2IEwyNTYgMzgyIFoiIGZpbGw9IiMwYTBhMTIiIG9wYWNpdHk9IjAuOSIvPjwvc3ZnPg==",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
+</script>
+<script>
+if(!document.querySelector('link[rel="manifest"]')){
+  const m = document.getElementById("app-manifest");
+  if(m){
+    try{
+      const blob = new Blob([m.textContent], {type:"application/manifest+json"});
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("link");
+      link.rel = "manifest"; link.href = url;
+      document.head.appendChild(link);
+      const apple = document.createElement("link");
+      apple.rel = "apple-touch-icon"; apple.href = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjN2M1Y2ZmIi8+PHN0b3Agb2Zmc2V0PSI1MCUiIHN0b3AtY29sb3I9IiMyMmQzZWUiLz48c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiMzNGU1YTAiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjExMiIgZmlsbD0idXJsKCNnKSIvPjxwYXRoIGQ9Ik0yNTYgMTMwIEwzOTAgMjU2IEwyNTYgMzgyIFoiIGZpbGw9IiMwYTBhMTIiIG9wYWNpdHk9IjAuOSIvPjwvc3ZnPg==";
+      document.head.appendChild(apple);
+    }catch(e){}
+  }
+}
+</script>
+</head>
+<body data-theme="purple">
+<div class="bg"><span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span></div>
+<header class="app-header">
+<div class="header-in">
+<div class="brand">
+<div class="brand-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg></div>
+<div class="brand-txt"><span class="brand-name">App Store</span><small>DOWNLOAD CENTER</small></div>
+</div>
+<div class="hdr-actions">
+<button class="icon-btn" id="btn-settings" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
+</div>
+</div>
+</header>
+<main>
+<div id="store-view">
+<div class="store-hero">
+<h1 class="store-title" id="store-title">App Store</h1>
+<p class="store-sub" id="store-sub">Download the best Android apps</p>
+</div>
+<div class="search-wrap">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+<input type="text" class="search-input" id="search-input" placeholder="Search apps...">
+</div>
+<div class="app-grid" id="app-grid"></div>
+<div class="no-results hidden" id="no-results" style="text-align:center;padding:30px 16px;color:var(--dim);font-size:.84rem">
+<div id="no-results-txt">No apps found</div>
+</div>
+</div>
+<div id="detail-view" class="hidden"></div>
+</main>
+<a class="tiktok-dock" href="https://www.tiktok.com/@sad2353ag" target="_blank" rel="noopener noreferrer">
+<svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+Follow on TikTok
+</a>
+<div class="toast" id="toast"></div>
+<div class="modal hidden" id="settings-modal">
+<div class="modal-box">
+<div class="modal-head">
+<h3 id="lbl-settings">Settings</h3>
+<button class="icon-btn" id="btn-close-settings" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+</div>
+<div class="set-row">
+<label id="lbl-language">Language</label>
+<div class="seg" id="lang-seg">
+<button data-lang="en" class="on">English</button>
+<button data-lang="bn">বাংলা</button>
+<button data-lang="hi">हिन्दी</button>
+<button data-lang="ar">العربية</button>
+<button data-lang="es">Español</button>
+<button data-lang="fr">Français</button>
+<button data-lang="pt">Português</button>
+<button data-lang="id">Indonesia</button>
+<button data-lang="ru">Русский</button>
+<button data-lang="tr">Türkçe</button>
+</div>
+</div>
+<div class="set-row">
+<label id="lbl-theme">Theme</label>
+<div class="themes" id="theme-box">
+<button class="theme-opt t-purple on" data-theme="purple"><span data-i18n="thPurple">Violet</span></button>
+<button class="theme-opt t-sunset" data-theme="sunset"><span data-i18n="thSunset">Sunset</span></button>
+<button class="theme-opt t-emerald" data-theme="emerald"><span data-i18n="thEmerald">Emerald</span></button>
+<button class="theme-opt t-ocean" data-theme="ocean"><span data-i18n="thOcean">Ocean</span></button>
+<button class="theme-opt t-rose" data-theme="rose"><span data-i18n="thRose">Rose</span></button>
+<button class="theme-opt t-gold" data-theme="gold"><span data-i18n="thGold">Gold</span></button>
+</div>
+</div>
+</div>
+</div>
+<script>
+const APPS = [
+  {
+    id:"uid-checker",
+    name:"UID Checker - Free Fire Inspector",
+    dev:"by Sad · Verified Developer",
+    logo:"https://files.catbox.moe/jd48di.jpg",
+    url:"https://files.catbox.moe/oy77xa.apk",
+    version:"v1.0.0",
+    size:"2.4 MB",
+    rating:"4.8",
+    downloads:"1,000,000+",
+    desc:"See the complete Free Fire player report in one click. Search by UID — level, rank, guild, pet, armory and 100+ fields. Download all data in one text file. Fast, safe, and completely free.",
+    tags:["Free Fire","UID Lookup","Player Info","Rank Tracker","Guild","Armory"]
+  },
+  {
+    id:"mayra",
+    name:"Mayra",
+    dev:"by Sad · Verified Developer",
+    logo:"https://files.catbox.moe/00fjcp.jpg",
+    url:"https://files.catbox.moe/fkisle.apk",
+    version:"v1.0.0",
+    size:"8.7 MB",
+    rating:"4.9",
+    downloads:"750,000+",
+    desc:"Mayra is a popular AI app featuring anime-style characters. Chat, interact, and explore unique AI experiences with beautiful visuals and smart responses.",
+    tags:["AI","Anime","Chat","Entertainment","Assistant"]
+  },
+  {
+    id:"inshot",
+    name:"InShot - Video Editor",
+    dev:"by Sad · Verified Developer",
+    logo:"https://files.catbox.moe/hq7a82.jpg",
+    url:"https://files.catbox.moe/o3ii8s.apk",
+    version:"v1.0.0",
+    size:"80 MB",
+    rating:"4.8",
+    downloads:"500,000+",
+    desc:"InShot is a powerful video editor and video maker with all the features you need. Edit videos, add music, effects, and more. Easy to use and free.",
+    tags:["Video Editor","Photo","Music","Effects","Video Maker"]
+  }
+];
+
+const I18N = {
+en:{storeTitle:"App Store",storeSub:"Download the best Android apps",searchPh:"Search apps...",noResults:"No apps found",
+install:"Install",installing:"Installing...",installed:"Installed",uninstall:"Uninstall",
+about:"About this app",reviews:"Ratings & Reviews",noReviews:"No reviews yet.",
+rating:"Rating",downloads:"Downloads",price:"Price",free:"Free",
+settings:"Settings",language:"Language",theme:"Theme",
+thPurple:"Violet",thSunset:"Sunset",thEmerald:"Emerald",thOcean:"Ocean",thRose:"Rose",thGold:"Gold",
+back:"Back",dlStart:"Downloading...",dlDone:"Download complete!",
+installedMsg:"Installed",uninstalledMsg:"Uninstalled"},
+bn:{storeTitle:"অ্যাপ স্টোর",storeSub:"সেরা অ্যান্ড্রয়েড অ্যাপ ডাউনলোড করুন",searchPh:"অ্যাপ খুঁজুন...",noResults:"কোনো অ্যাপ পাওয়া যায়নি",
+install:"ইনস্টল",installing:"ইনস্টল হচ্ছে...",installed:"ইনস্টলড",uninstall:"আনইনস্টল",
+about:"এই অ্যাপ সম্পর্কে",reviews:"রেটিং ও রিভিউ",noReviews:"এখনো কোনো রিভিউ নেই।",
+rating:"রেটিং",downloads:"ডাউনলোড",price:"মূল্য",free:"ফ্রি",
+settings:"সেটিংস",language:"ভাষা",theme:"থিম",
+thPurple:"ভায়োলেট",thSunset:"সানসেট",thEmerald:"এমারেল্ড",thOcean:"ওশান",thRose:"রোজ",thGold:"গোল্ড",
+back:"ফিরে যান",dlStart:"ডাউনলোড হচ্ছে...",dlDone:"ডাউনলোড সম্পন্ন!",
+installedMsg:"ইনস্টলড",uninstalledMsg:"আনইনস্টলড"},
+hi:{storeTitle:"ऐप स्टोर",storeSub:"सर्वश्रेष्ठ एंड्रॉइड ऐप डाउनलोड करें",searchPh:"ऐप खोजें...",noResults:"कोई ऐप नहीं मिला",
+install:"इंस्टॉल",installing:"इंस्टॉल हो रहा है...",installed:"इंस्टॉल",uninstall:"अनइंस्टॉल",
+about:"इस ऐप के बारे में",reviews:"रेटिंग और समीक्षा",noReviews:"अभी कोई समीक्षा नहीं।",
+rating:"रेटिंग",downloads:"डाउनलोड",price:"कीमत",free:"मुफ्त",
+settings:"सेटिंग्स",language:"भाषा",theme:"थीम",
+thPurple:"वायलेट",thSunset:"सनसेट",thEmerald:"एमराल्ड",thOcean:"ओशन",thRose:"रोज़",thGold:"गोल्ड",
+back:"वापस",dlStart:"डाउनलोड हो रहा है...",dlDone:"डाउनलोड पूरा!",
+installedMsg:"इंस्टॉल",uninstalledMsg:"अनइंस्टॉल"},
+ar:{storeTitle:"متجر التطبيقات",storeSub:"حمّل أفضل تطبيقات أندرويد",searchPh:"ابحث عن التطبيقات...",noResults:"لم يتم العثور على تطبيقات",
+install:"تثبيت",installing:"جارٍ التثبيت...",installed:"مثبت",uninstall:"إلغاء التثبيت",
+about:"حول هذا التطبيق",reviews:"التقييمات والمراجعات",noReviews:"لا توجد مراجعات بعد.",
+rating:"التقييم",downloads:"التحميلات",price:"السعر",free:"مجاني",
+settings:"الإعدادات",language:"اللغة",theme:"المظهر",
+thPurple:"بنفسجي",thSunset:"غروب",thEmerald:"زمردي",thOcean:"محيط",thRose:"وردي",thGold:"ذهبي",
+back:"رجوع",dlStart:"جارٍ التحميل...",dlDone:"اكتمل التحميل!",
+installedMsg:"مثبت",uninstalledMsg:"غير مثبت"},
+es:{storeTitle:"Tienda de Apps",storeSub:"Descarga las mejores apps de Android",searchPh:"Buscar apps...",noResults:"No se encontraron apps",
+install:"Instalar",installing:"Instalando...",installed:"Instalado",uninstall:"Desinstalar",
+about:"Acerca de esta app",reviews:"Calificaciones y reseñas",noReviews:"Aún no hay reseñas.",
+rating:"Calificación",downloads:"Descargas",price:"Precio",free:"Gratis",
+settings:"Ajustes",language:"Idioma",theme:"Tema",
+thPurple:"Violeta",thSunset:"Atardecer",thEmerald:"Esmeralda",thOcean:"Océano",thRose:"Rosa",thGold:"Oro",
+back:"Atrás",dlStart:"Descargando...",dlDone:"¡Descarga completa!",
+installedMsg:"Instalado",uninstalledMsg:"Desinstalado"},
+fr:{storeTitle:"Boutique d'Apps",storeSub:"Téléchargez les meilleures apps Android",searchPh:"Rechercher des apps...",noResults:"Aucune app trouvée",
+install:"Installer",installing:"Installation...",installed:"Installé",uninstall:"Désinstaller",
+about:"À propos de cette app",reviews:"Notes et avis",noReviews:"Pas encore d'avis.",
+rating:"Note",downloads:"Téléchargements",price:"Prix",free:"Gratuit",
+settings:"Paramètres",language:"Langue",theme:"Thème",
+thPurple:"Violet",thSunset:"Coucher",thEmerald:"Émeraude",thOcean:"Océan",thRose:"Rose",thGold:"Or",
+back:"Retour",dlStart:"Téléchargement...",dlDone:"Téléchargement terminé !",
+installedMsg:"Installé",uninstalledMsg:"Désinstallé"},
+pt:{storeTitle:"Loja de Apps",storeSub:"Baixe os melhores apps Android",searchPh:"Buscar apps...",noResults:"Nenhum app encontrado",
+install:"Instalar",installing:"Instalando...",installed:"Instalado",uninstall:"Desinstalar",
+about:"Sobre este app",reviews:"Avaliações e resenhas",noReviews:"Ainda sem resenhas.",
+rating:"Avaliação",downloads:"Downloads",price:"Preço",free:"Grátis",
+settings:"Configurações",language:"Idioma",theme:"Tema",
+thPurple:"Violeta",thSunset:"Pôr do sol",thEmerald:"Esmeralda",thOcean:"Oceano",thRose:"Rosa",thGold:"Ouro",
+back:"Voltar",dlStart:"Baixando...",dlDone:"Download completo!",
+installedMsg:"Instalado",uninstalledMsg:"Desinstalado"},
+id:{storeTitle:"Toko Aplikasi",storeSub:"Unduh aplikasi Android terbaik",searchPh:"Cari aplikasi...",noResults:"Tidak ada aplikasi",
+install:"Instal",installing:"Menginstal...",installed:"Terpasang",uninstall:"Copot",
+about:"Tentang aplikasi ini",reviews:"Rating & Ulasan",noReviews:"Belum ada ulasan.",
+rating:"Rating",downloads:"Unduhan",price:"Harga",free:"Gratis",
+settings:"Pengaturan",language:"Bahasa",theme:"Tema",
+thPurple:"Violet",thSunset:"Senja",thEmerald:"Zamrud",thOcean:"Samudra",thRose:"Mawar",thGold:"Emas",
+back:"Kembali",dlStart:"Mengunduh...",dlDone:"Unduhan selesai!",
+installedMsg:"Terpasang",uninstalledMsg:"Dicopot"},
+ru:{storeTitle:"Магазин Приложений",storeSub:"Скачивайте лучшие Android-приложения",searchPh:"Поиск приложений...",noResults:"Приложения не найдены",
+install:"Установить",installing:"Установка...",installed:"Установлено",uninstall:"Удалить",
+about:"Об этом приложении",reviews:"Рейтинги и отзывы",noReviews:"Отзывов пока нет.",
+rating:"Рейтинг",downloads:"Загрузки",price:"Цена",free:"Бесплатно",
+settings:"Настройки",language:"Язык",theme:"Тема",
+thPurple:"Фиолетовая",thSunset:"Закат",thEmerald:"Изумрудная",thOcean:"Океан",thRose:"Розовая",thGold:"Золотая",
+back:"Назад",dlStart:"Загрузка...",dlDone:"Загрузка завершена!",
+installedMsg:"Установлено",uninstalledMsg:"Удалено"},
+tr:{storeTitle:"Uygulama Mağazası",storeSub:"En iyi Android uygulamalarını indirin",searchPh:"Uygulama ara...",noResults:"Uygulama bulunamadı",
+install:"Yükle",installing:"Yükleniyor...",installed:"Yüklendi",uninstall:"Kaldır",
+about:"Bu uygulama hakkında",reviews:"Puanlar ve İncelemeler",noReviews:"Henüz inceleme yok.",
+rating:"Puan",downloads:"İndirmeler",price:"Fiyat",free:"Ücretsiz",
+settings:"Ayarlar",language:"Dil",theme:"Tema",
+thPurple:"Mor",thSunset:"Gün Batımı",thEmerald:"Zümrüt",thOcean:"Okyanus",thRose:"Gül",thGold:"Altın",
+back:"Geri",dlStart:"İndiriliyor...",dlDone:"İndirme tamamlandı!",
+installedMsg:"Yüklendi",uninstalledMsg:"Kaldırıldı"}
+};
+
+const S = {lang:"as_lang",theme:"as_theme",inst:"as_inst_",rev:"as_rev_",dl:"as_dl_"};
+const $ = id => document.getElementById(id);
+
+let LANG = localStorage.getItem(S.lang) || "en";
+const T = k => (I18N[LANG] && I18N[LANG][k]) || I18N.en[k] || k;
+
+function applyLang(){
+  document.documentElement.lang = LANG;
+  document.querySelectorAll("[data-i18n]").forEach(el => { const k = el.getAttribute("data-i18n"); el.textContent = T(k); });
+  $("store-title").textContent = T("storeTitle");
+  $("store-sub").textContent = T("storeSub");
+  $("search-input").placeholder = T("searchPh");
+  $("no-results-txt").textContent = T("noResults");
+  $("lbl-settings").textContent = T("settings");
+  $("lbl-language").textContent = T("language");
+  $("lbl-theme").textContent = T("theme");
+  document.querySelectorAll("#lang-seg button").forEach(b => b.classList.toggle("on", b.dataset.lang === LANG));
+  renderStore();
+  if(currentAppId) renderDetail(currentAppId);
+}
+
+function applyTheme(th){
+  document.body.dataset.theme = th;
+  localStorage.setItem(S.theme, th);
+  document.querySelectorAll("#theme-box .theme-opt").forEach(b => b.classList.toggle("on", b.dataset.theme === th));
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if(meta) meta.setAttribute("content", th === "sunset" ? "#1a0608" : th === "emerald" ? "#04120c" : "#05060a");
+}
+
+let toastTimer;
+function showToast(msg, type){
+  const t = $("toast"); t.textContent = msg; t.classList.remove("err","ok");
+  if(type) t.classList.add(type);
+  t.classList.add("show");
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("show"), 2200);
+}
+
+function isInstalled(appId){ return localStorage.getItem(S.inst + appId) === "1"; }
+function setInstalled(appId, v){ localStorage.setItem(S.inst + appId, v ? "1" : "0"); }
+function getDlCount(appId){ return parseInt(localStorage.getItem(S.dl + appId) || "0", 10); }
+function setDlCount(appId, n){ localStorage.setItem(S.dl + appId, String(n)); }
+
+function renderStars(n){
+  let html = "";
+  for(let i=0; i<5; i++){
+    html += `<svg viewBox="0 0 24 24" fill="${i < n ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.5"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>`;
+  }
+  return html;
+}
+
+function renderStore(){
+  const q = ($("search-input").value || "").toLowerCase().trim();
+  const grid = $("app-grid");
+  grid.innerHTML = "";
+  const filtered = APPS.filter(a => !q || a.name.toLowerCase().includes(q) || a.dev.toLowerCase().includes(q) || a.tags.some(t => t.toLowerCase().includes(q)));
+  if(!filtered.length){ $("no-results").classList.remove("hidden"); return; }
+  $("no-results").classList.add("hidden");
+  filtered.forEach(app => {
+    const inst = isInstalled(app.id);
+    const div = document.createElement("div");
+    div.className = "app-item glass";
+    div.onclick = (e) => { if(!e.target.closest(".app-item-install")) openDetail(app.id); };
+    const totalDl = parseInt(app.downloads.replace(/[^\d]/g,"")) + getDlCount(app.id);
+    const dlStr = totalDl >= 1000000 ? (totalDl/1000000).toFixed(1)+"M+" : totalDl >= 1000 ? Math.floor(totalDl/1000)+"K+" : String(totalDl);
+    div.innerHTML = `
+      <div class="app-item-ic"><img src="${app.logo}" alt="${app.name}"></div>
+      <div class="app-item-name">${app.name}</div>
+      <div class="app-item-dev">${app.dev}</div>
+      <div class="app-item-size">Size: ${app.size}</div>
+      <div class="app-item-meta">
+        <span class="star"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>${app.rating}</span>
+        <span class="dot"></span>
+        <span>${dlStr}</span>
+      </div>
+      <button class="app-item-install ${inst?'installed':''}" data-id="${app.id}">${inst ? '✓ '+T("installed") : T("install")}</button>
+    `;
+    const btn = div.querySelector(".app-item-install");
+    btn.onclick = (e) => { e.stopPropagation(); handleInstall(app.id, btn); };
+    grid.appendChild(div);
+  });
+}
+
+let downloading = {};
+function handleInstall(appId, btn){
+  if(downloading[appId]) return;
+  if(isInstalled(appId)){
+    setInstalled(appId, false);
+    showToast(T("uninstalledMsg"), "ok");
+    if(currentAppId === appId) renderDetail(appId);
+    renderStore();
+    return;
+  }
+  downloading[appId] = true;
+  btn.classList.add("downloading");
+  
+  const steps = ["Connecting to server 1...", "Downloading from mirror 2...", "Unpacking files...", "Verifying package...", "Almost done..."];
+  let stepIdx = 0;
+  btn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>${steps[0]}`;
+  
+  const interval = setInterval(() => {
+    stepIdx++;
+    if(stepIdx < steps.length){
+      btn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>${steps[stepIdx]}`;
+    }
+  }, 800);
+
+  setTimeout(() => {
+    clearInterval(interval);
+    const app = APPS.find(a => a.id === appId);
+    if(app){
+      const a = document.createElement("a");
+      a.href = app.url; a.download = app.id + ".apk"; a.style.display = "none";
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    }
+    setInstalled(appId, true);
+    setDlCount(appId, getDlCount(appId) + 1);
+    delete downloading[appId];
+    showToast(T("dlDone"), "ok");
+    if(currentAppId === appId) renderDetail(appId);
+    renderStore();
+  }, 4500);
+}
+
+let currentAppId = null;
+function openDetail(appId){
+  currentAppId = appId;
+  $("store-view").classList.add("hidden");
+  $("detail-view").classList.remove("hidden");
+  renderDetail(appId);
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+function closeDetail(){
+  currentAppId = null;
+  $("detail-view").classList.add("hidden");
+  $("store-view").classList.remove("hidden");
+  window.scrollTo({top:0, behavior:"smooth"});
+  renderStore();
+}
+
+function renderDetail(appId){
+  const app = APPS.find(a => a.id === appId);
+  if(!app) return;
+  const inst = isInstalled(appId);
+  const totalDl = parseInt(app.downloads.replace(/[^\d]/g,"")) + getDlCount(appId);
+  const dlStr = totalDl >= 1000000 ? (totalDl/1000000).toFixed(1)+"M+" : totalDl >= 1000 ? Math.floor(totalDl/1000)+"K+" : String(totalDl);
+  
+  const view = $("detail-view");
+  view.innerHTML = `
+    <button class="back-btn" onclick="closeDetail()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>${T("back")}</button>
+    <div class="detail-hero glass">
+      <div class="detail-top">
+        <div class="detail-ic"><img src="${app.logo}" alt="${app.name}"></div>
+        <div class="detail-meta">
+          <h1 class="detail-name">${app.name}</h1>
+          <div class="detail-dev">${app.dev}</div>
+          <div class="detail-size">Size: ${app.size}</div>
+          <div class="detail-badges">
+            ${inst ? `<span class="abadge installed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>${T("installed")}</span>` : ""}
+            <span class="abadge version">${app.version}</span>
+          </div>
+        </div>
+      </div>
+      <div class="detail-stats">
+        <div class="detail-stat"><div class="sv"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>${app.rating}</div><div class="sl">${T("rating")}</div></div>
+        <div class="detail-stat"><div class="sv">${dlStr}</div><div class="sl">${T("downloads")}</div></div>
+        <div class="detail-stat"><div class="sv">${T("free")}</div><div class="sl">${T("price")}</div></div>
+      </div>
+      <button class="dl-main ${inst?'installed':''}" id="detail-dl-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">${inst ? '<path d="M20 6 9 17l-5-5"/>' : '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/>'}</svg>
+        <span id="detail-dl-lbl">${inst ? T("uninstall") : T("install")}</span>
+        <div class="progress-bar"></div>
+      </button>
+    </div>
+    <div class="detail-sec glass">
+      <h2 class="sec-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>${T("about")}</h2>
+      <p>${app.desc}</p>
+      <div class="tags">${app.tags.map(t=>`<span class="tag">${t}</span>`).join("")}</div>
+    </div>
+    <div class="detail-sec glass">
+      <h2 class="sec-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>${T("reviews")}</h2>
+      <div class="review-list" id="review-list">
+        <div class="review-empty">${T("noReviews")}</div>
+      </div>
+    </div>
+  `;
+
+  const btn = $("detail-dl-btn");
+  btn.onclick = () => {
+    if(btn.classList.contains("downloading")) return;
+    if(isInstalled(appId)){
+      setInstalled(appId, false);
+      showToast(T("uninstalledMsg"), "ok");
+      renderDetail(appId);
+      return;
+    }
+    btn.classList.add("downloading");
+    btn.querySelector("svg").innerHTML = '<path d="M21 12a9 9 0 1 1-6.219-8.56"/>';
+    
+    const steps = ["Connecting to server 1...", "Downloading from mirror 2...", "Unpacking files...", "Verifying package...", "Almost done..."];
+    let stepIdx = 0;
+    $("detail-dl-lbl").textContent = steps[0];
+    
+    const interval = setInterval(() => {
+      stepIdx++;
+      if(stepIdx < steps.length){
+        $("detail-dl-lbl").textContent = steps[stepIdx];
+      }
+    }, 800);
+
+    const pb = btn.querySelector(".progress-bar");
+    let p = 0;
+    const iv = setInterval(() => {
+      p += Math.random()*10 + 5;
+      if(p >= 100){ p = 100; clearInterval(iv); clearInterval(interval); finish(); }
+      pb.style.width = p + "%";
+    }, 180);
+    
+    function finish(){
+      const a = document.createElement("a");
+      a.href = app.url; a.download = app.id + ".apk"; a.style.display = "none";
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      setInstalled(appId, true);
+      setDlCount(appId, getDlCount(appId) + 1);
+      showToast(T("dlDone"), "ok");
+      renderDetail(appId);
+    }
+  };
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  applyTheme(localStorage.getItem(S.theme) || "purple");
+  applyLang();
+  renderStore();
+  $("search-input").addEventListener("input", renderStore);
+  $("btn-settings").addEventListener("click", () => $("settings-modal").classList.remove("hidden"));
+  $("btn-close-settings").addEventListener("click", () => $("settings-modal").classList.add("hidden"));
+  $("settings-modal").addEventListener("click", e => { if(e.target === $("settings-modal")) $("settings-modal").classList.add("hidden"); });
+  document.querySelectorAll("#lang-seg button").forEach(b => b.addEventListener("click", () => {
+    LANG = b.dataset.lang; localStorage.setItem(S.lang, LANG); applyLang();
+  }));
+  document.querySelectorAll("#theme-box .theme-opt").forEach(b => b.addEventListener("click", () => applyTheme(b.dataset.theme)));
+  if("serviceWorker" in navigator){
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("data:text/javascript," + encodeURIComponent("self.addEventListener('install',e=>self.skipWaiting());self.addEventListener('activate',e=>self.clients.claim());")).catch(()=>{});
+    });
+  }
+});
+</script>
+</body>
+</html>
